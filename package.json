@@ -20,7 +20,8 @@
         "@rollup/plugin-terser": "^1.0.2",
         "random-js": "^2.1.0",
         "rollup": "^4.65.0",
-        "typescript": "^7.0.2"
+        "typescript": "^7.0.2",
+        "verifyscript": "0.0.24"
     },
     "scripts": {
         "test": "npm run lint && node --test --experimental-test-isolation=none test/*.test.js",
@@ -30,7 +31,9 @@
         "changeset:version": "changeset version && node ./scripts/update_readme.js",
         "prelint": "tsc --skipLibCheck --noEmit && tsc --noEmit --module nodenext --moduleResolution nodenext",
         "lint": "biome check index.js src test",
-        "lint-fix": "biome check --fix index.js src test"
+        "lint-fix": "biome check --fix index.js src test",
+        "verify": "vsc",
+        "vsc": "vsc"
     },
     "type": "module",
     "source": "index.js",
