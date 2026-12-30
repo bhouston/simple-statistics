@@ -87,9 +87,18 @@ function permutationTest(sampleX, sampleY, alternative, k, randomSource) {
  * @param {number} observed
  * @param {'two_side'|'greater'|'less'} alternative
  * @returns {number} number of extreme statistics
+ * @ensures count: 0 <= result && result <= statistics.length
+ * @ensures all: implies(statistics.every((v) => v === observed), result === statistics.length)
+ * @ensures none: implies(alternative === "greater" && statistics.every((v) => v < observed), result === 0)
  */
 function countExtreme(statistics, observed, alternative) {
     let count = 0;
+    /**
+     * @invariant 0 <= i && i <= statistics.length && 0 <= count && count <= i
+     * @invariant implies(statistics.every((v) => v === observed), count === i)
+     * @invariant implies(alternative === "greater" && statistics.every((v) => v < observed), count === 0)
+     * @decreases statistics.length - i
+     */
     for (let i = 0; i < statistics.length; i++) {
         const statistic = statistics[i];
         if (

@@ -107,9 +107,17 @@ function kernelDensityEstimation(X, kernel, bandwidthMethod) {
  * @param {number} bandwidth
  * @returns {number}
  * @pure kernelFn
+ * @requires forall(0, X.length, (j) => kernelFn((x - X[j]) / bandwidth) >= 0)
+ * @ensures nonnegative: result >= 0
+ * @ensures empty: implies(X.length === 0, result === 0)
  */
 function kernelSum(X, x, kernelFn, bandwidth) {
     let sum = 0;
+    /**
+     * @invariant 0 <= i && i <= X.length && sum >= 0
+     * @invariant implies(i === 0, sum === 0)
+     * @decreases X.length - i
+     */
     for (let i = 0; i < X.length; i++) {
         sum += kernelFn((x - X[i]) / bandwidth);
     }

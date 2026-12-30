@@ -33,6 +33,9 @@ function weightedMean(x, weights) {
  * @param {readonly number[]} x
  * @param {readonly number[]} weights
  * @returns {number} weighted sum
+ * @requires x.length === weights.length && x.length > 0
+ * @ensures single: implies(x.length === 1, result === x[0] * weights[0] || Number.isNaN(x[0] * weights[0]))
+ * @ensures nan: implies(x.some((v) => Number.isNaN(v)), Number.isNaN(result))
  */
 function weightedSum(x, weights) {
     let total = x[0] * weights[0];
@@ -40,6 +43,12 @@ function weightedSum(x, weights) {
     let transition;
     let value;
 
+    /**
+     * @invariant 1 <= i && i <= x.length
+     * @invariant implies(i === 1, Object.is(total, x[0] * weights[0]) && correction === 0)
+     * @invariant implies(exists(0, i, (j) => Number.isNaN(x[j])), Number.isNaN(total))
+     * @decreases x.length - i
+     */
     for (let i = 1; i < x.length; i++) {
         value = x[i] * weights[i];
         transition = total + value;

@@ -14,6 +14,7 @@
  * @requires Math.abs(mean1) <= 1e100 && Math.abs(mean2) <= 1e100
  * @requires 0 <= n1 && n1 <= 1000000000 && 1 <= n2 && n2 <= 1000000000
  * @ensures zeros: implies(mean1 === 0 && mean2 === 0, result === 0)
+ * @ensures example: implies(mean1 === 5 && n1 === 3 && mean2 === 4 && n2 === 3, result === 4.5)
  * @ensures empty: implies(n1 === 0 && mean2 === 0, result === 0)
  *
  * @example

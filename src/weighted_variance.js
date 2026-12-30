@@ -30,10 +30,18 @@ function weightedVariance(x, weights) {
  * @param {readonly number[]} weights
  * @param {number} mean
  * @returns {number}
+ * @requires x.length === weights.length && Math.abs(mean) <= 1e100
+ * @requires x.every((v) => Math.abs(v) <= 1e100) && weights.every((w) => 0 <= w && w <= 1e100)
+ * @ensures constant: implies(x.every((v) => v === mean), result === 0)
  */
 function weightedSquares(x, weights, mean) {
     let weightedSumSquaredDeviations = 0;
 
+    /**
+     * @invariant 0 <= i && i <= x.length
+     * @invariant implies(x.every((v) => v === mean), weightedSumSquaredDeviations === 0)
+     * @decreases x.length - i
+     */
     for (let i = 0; i < x.length; i++) {
         weightedSumSquaredDeviations += weightedSquare(x[i], weights[i], mean);
     }
@@ -49,9 +57,12 @@ function weightedSquares(x, weights, mean) {
  * @param {number} weight
  * @param {number} mean
  * @returns {number}
+ * @requires Math.abs(value) <= 1e100 && Math.abs(mean) <= 1e100 && 0 <= weight && weight <= 1e100
+ * @ensures constant: implies(value === mean, result === 0)
  */
 function weightedSquare(value, weight, mean) {
     const deviation = value - mean;
+    /** @assert implies(value === mean, deviation === 0) */
     return weight * deviation * deviation;
 }
 

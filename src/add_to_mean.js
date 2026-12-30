@@ -12,6 +12,7 @@
  * @returns {number} the new mean
  * @requires Number.isFinite(mean) && Number.isFinite(newValue) && 0 <= n && n <= 1000000000
  * @ensures unchanged: implies(newValue === mean, result === mean)
+ * @ensures example: implies(mean === 14 && n === 5 && newValue === 53, result === 20.5)
  *
  * @example
  * addToMean(14, 5, 53); // => 20.5

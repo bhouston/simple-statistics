@@ -38,6 +38,9 @@ function chunk(x, chunkSize) {
  * @param {readonly number[]} x a sample
  * @param {int} chunkSize size of each slice
  * @returns {number[][]} the slices in order
+ * @requires 1 <= chunkSize && chunkSize <= 1000000
+ * @ensures empty: (result.length === 0) === (x.length === 0)
+ * @ensures bounded: result.length <= x.length
  */
 function slices(x, chunkSize) {
     // a list of result chunks, as arrays in an array

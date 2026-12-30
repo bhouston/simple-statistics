@@ -37,8 +37,14 @@ function bisect(func, start, end, maxIterations, errorTolerance) {
  * @returns {number} estimated root value
  * @pure func
  * @pure signOf
+ * @requires maxIterations <= 1000000
+ * @ensures exact: implies(errorTolerance <= 0, func(result) === 0)
  */
 function findRoot(func, signOf, start, end, maxIterations, errorTolerance) {
+    /**
+     * @invariant i >= 0
+     * @decreases maxIterations - i
+     */
     for (let i = 0; i < maxIterations; i++) {
         const output = (start + end) / 2;
 

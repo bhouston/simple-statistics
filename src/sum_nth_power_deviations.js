@@ -40,9 +40,18 @@ function sumNthPowerDeviations(x, n) {
  * @param {readonly number[]} x
  * @param {number} meanValue
  * @returns {number} sum of squared deviations
+ * @requires Number.isFinite(meanValue) && x.every((v) => Number.isFinite(v))
+ * @ensures identical: implies(x.every((v) => v === meanValue), result === 0)
+ * @ensures nonnegative: result >= 0
  */
 function sumSquaredDeviations(x, meanValue) {
     let sum = 0;
+    /**
+     * @invariant 0 <= i && i <= x.length
+     * @invariant sum >= 0
+     * @invariant implies(x.every((v) => v === meanValue), sum === 0)
+     * @decreases x.length - i
+     */
     for (let i = 0; i < x.length; i++) {
         sum += squaredDifference(x[i], meanValue);
     }
@@ -56,9 +65,16 @@ function sumSquaredDeviations(x, meanValue) {
  * @param {number} a
  * @param {number} b
  * @returns {number} squared difference
+ * @requires Number.isFinite(a) && Number.isFinite(b)
+ * @ensures nonnegative: result >= 0
+ * @ensures same: implies(a === b, result === 0)
  */
 function squaredDifference(a, b) {
     const diff = a - b;
+    /**
+     * @assert !Number.isNaN(diff)
+     * @assert implies(a === b, diff === 0)
+     */
     return diff * diff;
 }
 

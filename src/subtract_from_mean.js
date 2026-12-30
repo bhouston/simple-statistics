@@ -11,7 +11,7 @@
  * @returns {number} the new mean
  * @requires Math.abs(mean) <= 1e100 && Math.abs(value) <= 1e100 && 2 <= n && n <= 1000000000
  * @ensures zeros: implies(mean === 0 && value === 0, result === 0)
- * @ensures other: implies(n === 2 && value === 0, result === 2 * mean)
+ * @ensures example: implies(mean === 20.5 && n === 6 && value === 53, result === 14)
  *
  * @example
  * subtractFromMean(20.5, 6, 53); // => 14

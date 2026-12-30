@@ -15,6 +15,10 @@
  * @param {readonly number[]} x a sample of one or more data points
  * @returns {number} root mean square
  * @throws {Error} if x is empty
+ * @requires x.length <= 1000000 && x.every((v) => Number.isFinite(v))
+ * @ensures valid: x.length > 0
+ * @ensures nonnegative: result >= 0
+ * @ensures zeros: implies(x.every((v) => v === 0), result === 0)
  * @example
  * scaledRootMeanSquare([-1, 1, -1, 1]); // => 1
  * scaledRootMeanSquare([1e200, 2e200, 3e200]); // => 2.1602468994692866e+200
@@ -27,6 +31,11 @@ function scaledRootMeanSquare(x) {
     }
 
     let max = 0;
+    /**
+     * @invariant 0 <= i && i <= x.length && 0 <= max && Number.isFinite(max)
+     * @invariant implies(x.every((v) => v === 0), max === 0)
+     * @decreases x.length - i
+     */
     for (let i = 0; i < x.length; i++) {
         const magnitude = Math.abs(x[i]);
         max = Math.max(max, magnitude);
@@ -45,6 +54,10 @@ function scaledRootMeanSquare(x) {
     }
 
     let sumOfSquares = 0;
+    /**
+     * @invariant 0 <= i && i <= x.length && sumOfSquares >= 0
+     * @decreases x.length - i
+     */
     for (let i = 0; i < x.length; i++) {
         sumOfSquares += scaledSquare(x[i], max);
     }
@@ -59,6 +72,8 @@ function scaledRootMeanSquare(x) {
  * @param {number} value
  * @param {number} max
  * @returns {number} the square
+ * @requires Number.isFinite(value) && Number.isFinite(max) && max > 0
+ * @ensures nonnegative: result >= 0
  */
 function scaledSquare(value, max) {
     const scaled = value / max;
@@ -72,9 +87,12 @@ function scaledSquare(value, max) {
  * @param {number} sumOfSquares
  * @param {number} count
  * @returns {number} root of the mean
+ * @requires sumOfSquares >= 0 && 1 <= count && count <= 1000000
+ * @ensures nonnegative: result >= 0
  */
 function rootOfMean(sumOfSquares, count) {
     const mean = sumOfSquares / count;
+    /** @assert mean >= 0 */
     return Math.sqrt(mean);
 }
 
@@ -85,6 +103,8 @@ function rootOfMean(sumOfSquares, count) {
  * @param {number} root
  * @param {number} max
  * @returns {number}
+ * @requires root >= 0 && max > 0 && Number.isFinite(max)
+ * @ensures nonnegative: result >= 0
  */
 function rescale(root, max) {
     return max * root;

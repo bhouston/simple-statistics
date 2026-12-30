@@ -25,6 +25,9 @@ function probit(p) {
  * @param {number} p
  * @param {number} margin distance from the ends
  * @returns {number} probability
+ * @requires 0 <= p && p <= 1 && 0 < margin && margin <= 0.5 && 1 - margin < 1
+ * @ensures inside: 0 < result && result < 1
+ * @ensures unchanged: implies(0 < p && p < 1, result === p)
  */
 function inside(p, margin) {
     if (p === 0) {

@@ -11,6 +11,11 @@
  * @returns {number} quantile value
  * @throws {Error} if p ix outside of the range from 0 to 1
  * @throws {Error} if x is empty
+ * @requires x.length <= 1000000 && !Number.isNaN(p) && x.every((v) => Number.isFinite(v))
+ * @ensures valid: x.length > 0 && 0 <= p && p <= 1
+ * @ensures first: implies(p === 0, result === x[0])
+ * @ensures last: implies(p === 1, result === x[x.length - 1])
+ * @ensures constant: implies(x.every((v) => v === x[0]), result === x[0])
  * @example
  * quantileSorted([3, 6, 7, 8, 8, 9, 10, 13, 15, 16, 20], 0.5); // => 9
  */
@@ -47,6 +52,9 @@ function quantileSorted(x, p) {
  * @param {number} last the last index
  * @param {number} p
  * @returns {number} position
+ * @requires 0 <= last && last <= 1000000 && 0 < p && p < 1
+ * @ensures finite: Number.isFinite(result)
+ * @ensures zero: implies(last === 0, result === 0)
  */
 function position(last, p) {
     return last * p;
@@ -59,6 +67,8 @@ function position(last, p) {
  * @param {number} idx
  * @param {number} lower
  * @returns {number}
+ * @requires Number.isFinite(idx) && 0 <= lower && lower <= 1000000
+ * @ensures finite: Number.isFinite(result)
  */
 function fractionAbove(idx, lower) {
     return idx - lower;
@@ -71,6 +81,9 @@ function fractionAbove(idx, lower) {
  * @param {int} last the last index
  * @param {number} p
  * @returns {int} index
+ * @requires 0 <= last && last <= 1000000 && 0 < p && p < 1
+ * @ensures valid: 0 <= result && result <= last
+ * @ensures below: implies(last >= 1, result < last)
  */
 function lowerIndex(last, p) {
     return Math.floor(last * p);
@@ -84,9 +97,12 @@ function lowerIndex(last, p) {
  * @param {number} upperValue
  * @param {number} fraction
  * @returns {number}
+ * @requires Number.isFinite(lowerValue) && Number.isFinite(upperValue) && Number.isFinite(fraction)
+ * @ensures same: implies(lowerValue === upperValue, result === lowerValue)
  */
 function interpolate(lowerValue, upperValue, fraction) {
     const difference = upperValue - lowerValue;
+    /** @assert implies(lowerValue === upperValue, difference === 0 && fraction * difference === 0) */
     if (
         Number.isFinite(lowerValue) &&
         Number.isFinite(upperValue) &&

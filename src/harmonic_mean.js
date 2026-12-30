@@ -13,6 +13,10 @@
  * @returns {number} harmonic mean
  * @throws {Error} if x is empty
  * @throws {Error} if x contains a negative number
+ * @requires x.length <= 1000000
+ * @requires x.every((v) => !Number.isNaN(v))
+ * @ensures valid: x.length > 0 && x.every((v) => v > 0)
+ * @ensures one: implies(x.length === 1 && x[0] === 1, result === 1)
  * @example
  * harmonicMean([2, 3]).toFixed(2) // => '2.40'
  */
@@ -23,6 +27,13 @@ function harmonicMean(x) {
 
     let reciprocalSum = 0;
 
+    /**
+     * @invariant 0 <= i && i <= x.length
+     * @invariant forall(0, i, (j) => x[j] > 0)
+     * @invariant implies(i === 0, reciprocalSum === 0)
+     * @invariant implies(i === 1 && x[0] === 1, reciprocalSum === 1)
+     * @decreases x.length - i
+     */
     for (let i = 0; i < x.length; i++) {
         // the harmonic mean is only valid for positive numbers
         if (x[i] <= 0) {

@@ -50,6 +50,9 @@ function sampleCovariance(x, y) {
  * @param {readonly number[]} y
  * @param {number} ymean
  * @returns {number}
+ * @requires x.length === y.length
+ * @requires Number.isFinite(xmean) && Math.abs(ymean) <= 1e300 && y.every((v) => Math.abs(v) <= 1e300)
+ * @ensures constant: implies(x.every((v) => v === xmean), result === 0)
  */
 function sumOfProducts(x, xmean, y, ymean) {
     let sum = 0;
@@ -58,6 +61,11 @@ function sumOfProducts(x, xmean, y, ymean) {
     // difference from the mean is associated - if both are well above
     // or if both are well below
     // the mean, the covariance increases significantly.
+    /**
+     * @invariant 0 <= i && i <= x.length
+     * @invariant implies(x.every((v) => v === xmean), sum === 0)
+     * @decreases x.length - i
+     */
     for (let i = 0; i < x.length; i++) {
         sum += productOfDeviations(x[i], xmean, y[i], ymean);
     }
@@ -73,10 +81,16 @@ function sumOfProducts(x, xmean, y, ymean) {
  * @param {number} y
  * @param {number} ymean
  * @returns {number}
+ * @requires Math.abs(y) <= 1e300 && Math.abs(ymean) <= 1e300
+ * @ensures constant: implies(x === xmean && Number.isFinite(x), result === 0)
  */
 function productOfDeviations(x, xmean, y, ymean) {
     const deviationX = x - xmean;
     const deviationY = y - ymean;
+    /**
+     * @assert Number.isFinite(deviationY)
+     * @assert implies(x === xmean && Number.isFinite(x), deviationX === 0)
+     */
     return deviationX * deviationY;
 }
 

@@ -92,11 +92,20 @@ class PerceptronModel {
  * @param {readonly number[]} features
  * @param {number} bias
  * @returns {number} label
+ * @requires features.length === weights.length
+ * @requires weights.every((v) => Number.isFinite(v)) && Number.isFinite(bias)
+ * @ensures label: result === 0 || result === 1
+ * @ensures origin: implies(features.every((v) => v === 0), (result === 1) === (bias > 0))
  */
 function activate(weights, features, bias) {
     // Calculate the sum of features times weights,
     // with the bias added (implicitly times one).
     let score = 0;
+    /**
+     * @invariant 0 <= i && i <= weights.length
+     * @invariant implies(features.every((v) => v === 0), score === 0)
+     * @decreases weights.length - i
+     */
     for (let i = 0; i < weights.length; i++) {
         score += weights[i] * features[i];
     }

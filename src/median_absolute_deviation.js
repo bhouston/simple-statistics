@@ -24,10 +24,20 @@ function medianAbsoluteDeviation(x) {
  * @param {readonly number[]} x
  * @param {number} center
  * @returns {number[]} absolute deviations
+ * @requires Number.isFinite(center) && x.every((v) => Number.isFinite(v))
+ * @ensures length: result.length === x.length
+ * @ensures nonnegative: result.every((v) => v >= 0)
+ * @ensures same: implies(x.every((v) => v === center), result.every((v) => v === 0))
  */
 function absoluteDeviations(x, center) {
     /** @type {number[]} */
     const deviations = [];
+    /**
+     * @invariant 0 <= i && i <= x.length && deviations.length === i
+     * @invariant deviations.every((v) => v >= 0)
+     * @invariant implies(x.every((v) => v === center), deviations.every((v) => v === 0))
+     * @decreases x.length - i
+     */
     for (let i = 0; i < x.length; i++) {
         deviations.push(absoluteDeviation(x[i], center));
     }
@@ -41,6 +51,9 @@ function absoluteDeviations(x, center) {
  * @param {number} value
  * @param {number} center
  * @returns {number}
+ * @requires Number.isFinite(value) && Number.isFinite(center)
+ * @ensures nonnegative: result >= 0
+ * @ensures same: implies(value === center, result === 0)
  */
 function absoluteDeviation(value, center) {
     return Math.abs(value - center);

@@ -18,6 +18,10 @@
  * @returns {number} geometric mean
  * @throws {Error} if x is empty
  * @throws {Error} if x contains a negative number
+ * @requires x.length <= 1000000
+ * @requires x.every((v) => Number.isFinite(v) && v !== 0)
+ * @ensures valid: x.length > 0 && x.every((v) => v >= 0)
+ * @ensures nonnegative: result >= 0
  * @example
  * var growthRates = [1.80, 1.166666, 1.428571];
  * var averageGrowth = ss.geometricMean(growthRates);
@@ -40,6 +44,12 @@ function geometricMean(x) {
     // the starting value.
     let value = 1;
 
+    /**
+     * @invariant 0 <= i && i <= x.length
+     * @invariant value >= 0
+     * @invariant forall(0, i, (j) => x[j] >= 0)
+     * @decreases x.length - i
+     */
     for (let i = 0; i < x.length; i++) {
         // the geometric mean is only valid for positive numbers
         if (x[i] < 0) {
@@ -62,6 +72,9 @@ function geometricMean(x) {
  * @param {number} product
  * @param {number} factor
  * @returns {number}
+ * @requires product >= 0 && factor > 0 && Number.isFinite(factor)
+ * @ensures nonnegative: result >= 0
+ * @ensures one: implies(product === 1 && factor === 1, result === 1)
  */
 function multiply(product, factor) {
     return product * factor;
@@ -74,6 +87,8 @@ function multiply(product, factor) {
  * @param {number} product
  * @param {number} count which root to take
  * @returns {number}
+ * @requires product >= 0 && 1 <= count && count <= 1000000
+ * @ensures nonnegative: result >= 0
  */
 function rootOf(product, count) {
     return Math.pow(product, 1 / count);
