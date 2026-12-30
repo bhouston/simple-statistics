@@ -23,14 +23,14 @@ function sum(x) {
     }
 
     // Initializing the sum as the first number in the array
-    let sum = x[0];
+    let total = x[0];
 
     // Keeping track of the floating-point error correction
     let correction = 0;
 
     let transition;
 
-    if (typeof sum !== "number") {
+    if (typeof total !== "number") {
         return Number.NaN;
     }
 
@@ -38,21 +38,21 @@ function sum(x) {
         if (typeof x[i] !== "number") {
             return Number.NaN;
         }
-        transition = sum + x[i];
+        transition = total + x[i];
 
         // Here we need to update the correction in a different fashion
         // if the new absolute value is greater than the absolute sum
-        if (Math.abs(sum) >= Math.abs(x[i])) {
-            correction += sum - transition + x[i];
+        if (Math.abs(total) >= Math.abs(x[i])) {
+            correction += total - transition + x[i];
         } else {
-            correction += x[i] - transition + sum;
+            correction += x[i] - transition + total;
         }
 
-        sum = transition;
+        total = transition;
     }
 
     // Returning the corrected sum
-    return sum + correction;
+    return total + correction;
 }
 
 export default sum;

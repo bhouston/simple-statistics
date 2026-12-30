@@ -21,10 +21,20 @@ function numericSort(x) {
             // ensure the array is not changed in-place
             .slice()
             // comparator function that treats input as numeric
-            .sort(function (a, b) {
-                return a - b;
-            })
+            .sort(compareNumbers)
     );
+}
+
+/**
+ * Order two numbers from low to high.
+ *
+ * @private
+ * @param {number} a
+ * @param {number} b
+ * @returns {number} negative, zero or positive
+ */
+function compareNumbers(a, b) {
+    return a - b;
 }
 
 export default numericSort;

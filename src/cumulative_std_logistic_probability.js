@@ -5,7 +5,8 @@
  * @returns {number} cumulative standard logistic probability
  */
 function cumulativeStdLogisticProbability(x) {
-    return 1 / (Math.exp(-x) + 1);
+    const reciprocalOdds = Math.exp(-x);
+    return 1 / (reciprocalOdds + 1);
 }
 
 export default cumulativeStdLogisticProbability;

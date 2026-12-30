@@ -18,6 +18,19 @@ const kernels = {
 };
 
 /**
+ * The smaller of the standard deviation and the scaled interquartile range,
+ * which the bandwidth is proportional to.
+ *
+ * @private
+ * @param {number} s sample standard deviation
+ * @param {number} iqr interquartile range
+ * @returns {number} spread
+ */
+function nrdSpread(s, iqr) {
+    return Math.min(s, iqr / 1.34);
+}
+
+/**
  * Well known bandwidth selection methods
  * @private
  */
@@ -33,7 +46,7 @@ const bandwidthMethods = {
         let s = stddev(x);
         const iqr = interquartileRange(x);
         if (typeof iqr === "number") {
-            s = Math.min(s, iqr / 1.34);
+            s = nrdSpread(s, iqr);
         }
         return 1.06 * s * Math.pow(x.length, -0.2);
     }

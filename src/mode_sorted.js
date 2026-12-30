@@ -39,11 +39,7 @@ function modeSorted(sorted) {
     // has been seen
     let seenThis = 1;
 
-    // end at sorted.length + 1 to fix the case in which the mode is
-    // the highest number that occurs in the sequence. the last iteration
-    // compares sorted[i], which is undefined, to the highest number
-    // in the series
-    for (let i = 1; i < sorted.length + 1; i++) {
+    for (let i = 1; i < sorted.length; i++) {
         // we're seeing a new number pass by
         if (sorted[i] !== last) {
             // the last number is the new mode since we saw it more
@@ -59,6 +55,12 @@ function modeSorted(sorted) {
         } else {
             seenThis++;
         }
+    }
+
+    // the mode can be the highest number in the sequence, which no later
+    // number ends
+    if (seenThis > maxSeen) {
+        value = last;
     }
     return value;
 }

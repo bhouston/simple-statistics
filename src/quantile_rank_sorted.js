@@ -68,7 +68,7 @@ function lowerBound(x, value) {
         if (value <= x[mid]) {
             hi = mid;
         } else {
-            lo = -~mid;
+            lo = mid + 1;
         }
     }
 
@@ -84,7 +84,7 @@ function upperBound(x, value) {
         mid = (lo + hi) >>> 1;
 
         if (value >= x[mid]) {
-            lo = -~mid;
+            lo = mid + 1;
         } else {
             hi = mid;
         }
