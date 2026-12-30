@@ -75,6 +75,7 @@ function geometricMean(x) {
  * @requires product >= 0 && factor > 0 && Number.isFinite(factor)
  * @ensures nonnegative: result >= 0
  * @ensures one: implies(product === 1 && factor === 1, result === 1)
+ * @ensures double: implies(product === 2 && factor === 3, result === 6)
  */
 function multiply(product, factor) {
     return product * factor;

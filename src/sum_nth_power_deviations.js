@@ -43,12 +43,15 @@ function sumNthPowerDeviations(x, n) {
  * @requires Number.isFinite(meanValue) && x.every((v) => Number.isFinite(v))
  * @ensures identical: implies(x.every((v) => v === meanValue), result === 0)
  * @ensures nonnegative: result >= 0
+ * @ensures unit: implies(x.length === 1 && x[0] === 1 && meanValue === 0, result === 1)
  */
 function sumSquaredDeviations(x, meanValue) {
     let sum = 0;
     /**
      * @invariant 0 <= i && i <= x.length
      * @invariant sum >= 0
+     * @invariant implies(i === 0, sum === 0)
+     * @invariant implies(i === 1 && x[0] === 1 && meanValue === 0, sum === 1)
      * @invariant implies(x.every((v) => v === meanValue), sum === 0)
      * @decreases x.length - i
      */
@@ -68,6 +71,7 @@ function sumSquaredDeviations(x, meanValue) {
  * @requires Number.isFinite(a) && Number.isFinite(b)
  * @ensures nonnegative: result >= 0
  * @ensures same: implies(a === b, result === 0)
+ * @ensures unit: implies(a === 1 && b === 0, result === 1)
  */
 function squaredDifference(a, b) {
     const diff = a - b;

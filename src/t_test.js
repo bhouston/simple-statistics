@@ -42,6 +42,7 @@ function tTest(x, expectedValue) {
  * @returns {number}
  * @requires Number.isFinite(sampleMean) && standardError > 0
  * @ensures equal: implies(sampleMean === expectedValue, result === 0)
+ * @ensures unit: implies(sampleMean === 1 && expectedValue === 0 && standardError === 1, result === 1)
  */
 function tStatistic(sampleMean, expectedValue, standardError) {
     const difference = sampleMean - expectedValue;

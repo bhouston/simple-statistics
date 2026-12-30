@@ -53,6 +53,7 @@ function sampleCovariance(x, y) {
  * @requires x.length === y.length
  * @requires Number.isFinite(xmean) && Math.abs(ymean) <= 1e300 && y.every((v) => Math.abs(v) <= 1e300)
  * @ensures constant: implies(x.every((v) => v === xmean), result === 0)
+ * @ensures unit: implies(x.length === 1 && x[0] === 1 && xmean === 0 && y[0] === 1 && ymean === 0, result === 1)
  */
 function sumOfProducts(x, xmean, y, ymean) {
     let sum = 0;
@@ -63,6 +64,8 @@ function sumOfProducts(x, xmean, y, ymean) {
     // the mean, the covariance increases significantly.
     /**
      * @invariant 0 <= i && i <= x.length
+     * @invariant implies(i === 0, sum === 0)
+     * @invariant implies(i === 1 && x[0] === 1 && xmean === 0 && y[0] === 1 && ymean === 0, sum === 1)
      * @invariant implies(x.every((v) => v === xmean), sum === 0)
      * @decreases x.length - i
      */
@@ -83,6 +86,7 @@ function sumOfProducts(x, xmean, y, ymean) {
  * @returns {number}
  * @requires Math.abs(y) <= 1e300 && Math.abs(ymean) <= 1e300
  * @ensures constant: implies(x === xmean && Number.isFinite(x), result === 0)
+ * @ensures unit: implies(x === 1 && xmean === 0 && y === 1 && ymean === 0, result === 1)
  */
 function productOfDeviations(x, xmean, y, ymean) {
     const deviationX = x - xmean;

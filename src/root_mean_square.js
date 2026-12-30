@@ -57,6 +57,7 @@ function square(value) {
  * @requires sumOfSquares >= 0 && 1 <= count && count <= 1000000
  * @ensures nonnegative: result >= 0
  * @ensures zero: implies(sumOfSquares === 0, result === 0)
+ * @ensures one: implies(sumOfSquares === 1 && count === 1, result === 1)
  */
 function rootOfMean(sumOfSquares, count) {
     const mean = sumOfSquares / count;

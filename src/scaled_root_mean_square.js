@@ -19,6 +19,7 @@
  * @ensures valid: x.length > 0
  * @ensures nonnegative: result >= 0
  * @ensures zeros: implies(x.every((v) => v === 0), result === 0)
+ * @ensures one: implies(x.length === 1 && x[0] === 1, result === 1)
  * @example
  * scaledRootMeanSquare([-1, 1, -1, 1]); // => 1
  * scaledRootMeanSquare([1e200, 2e200, 3e200]); // => 2.1602468994692866e+200
@@ -33,6 +34,8 @@ function scaledRootMeanSquare(x) {
     let max = 0;
     /**
      * @invariant 0 <= i && i <= x.length && 0 <= max && Number.isFinite(max)
+     * @invariant implies(i === 0, max === 0)
+     * @invariant implies(i === 1 && x[0] === 1, max === 1)
      * @invariant implies(x.every((v) => v === 0), max === 0)
      * @decreases x.length - i
      */
@@ -56,6 +59,8 @@ function scaledRootMeanSquare(x) {
     let sumOfSquares = 0;
     /**
      * @invariant 0 <= i && i <= x.length && sumOfSquares >= 0
+     * @invariant implies(i === 0, sumOfSquares === 0)
+     * @invariant implies(i === 1 && x[0] === 1 && max === 1, sumOfSquares === 1)
      * @decreases x.length - i
      */
     for (let i = 0; i < x.length; i++) {
@@ -74,6 +79,7 @@ function scaledRootMeanSquare(x) {
  * @returns {number} the square
  * @requires Number.isFinite(value) && Number.isFinite(max) && max > 0
  * @ensures nonnegative: result >= 0
+ * @ensures one: implies(value === 1 && max === 1, result === 1)
  */
 function scaledSquare(value, max) {
     const scaled = value / max;
@@ -89,6 +95,7 @@ function scaledSquare(value, max) {
  * @returns {number} root of the mean
  * @requires sumOfSquares >= 0 && 1 <= count && count <= 1000000
  * @ensures nonnegative: result >= 0
+ * @ensures one: implies(sumOfSquares === 1 && count === 1, result === 1)
  */
 function rootOfMean(sumOfSquares, count) {
     const mean = sumOfSquares / count;
@@ -105,6 +112,7 @@ function rootOfMean(sumOfSquares, count) {
  * @returns {number}
  * @requires root >= 0 && max > 0 && Number.isFinite(max)
  * @ensures nonnegative: result >= 0
+ * @ensures one: implies(root === 1 && max === 1, result === 1)
  */
 function rescale(root, max) {
     return max * root;

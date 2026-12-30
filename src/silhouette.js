@@ -134,6 +134,7 @@ function meanDistanceToNearestGroup(which, labels, groupings, distances) {
  * @requires group.every((j) => 0 <= j && j < distances.length)
  * @requires distances.every((v) => v >= 0)
  * @ensures nonnegative: result >= 0
+ * @ensures one: implies(group.length === 1 && distances[group[0]] === 1, result === 1)
  */
 function meanDistanceFromPointToGroup(which, group, distances) {
     let total = 0;
@@ -141,6 +142,8 @@ function meanDistanceFromPointToGroup(which, group, distances) {
     /**
      * @invariant 0 <= i && i <= group.length && 0 <= count && count <= i
      * @invariant total >= 0
+     * @invariant implies(i === 0, total === 0 && count === 0)
+     * @invariant implies(i === 1 && group[0] !== which && distances[group[0]] === 1, total === 1 && count === 1)
      * @invariant implies(exists(0, i, (j) => group[j] !== which), count >= 1)
      * @decreases group.length - i
      */
@@ -163,6 +166,7 @@ function meanDistanceFromPointToGroup(which, group, distances) {
  * @returns {number} mean distance
  * @requires total >= 0 && 1 <= count && count <= 1000000
  * @ensures nonnegative: result >= 0
+ * @ensures one: implies(total === 1 && count === 1, result === 1)
  */
 function average(total, count) {
     return total / count;
