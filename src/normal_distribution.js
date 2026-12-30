@@ -45,9 +45,13 @@ function normalDistribution(x, mean, standardDeviation, cumulative = false) {
  * @private
  * @param {number} u distance from the center in standard deviations
  * @returns {number} height, which is one at the center
+ * @requires !Number.isNaN(u)
+ * @ensures range: 0 <= result && result <= 1
+ * @ensures peak: implies(u === 0, result === 1)
  */
 function bell(u) {
     const exponent = -0.5 * u * u;
+    /** @assert exponent <= 0 */
     return Math.exp(exponent);
 }
 
