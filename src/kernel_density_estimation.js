@@ -13,7 +13,7 @@ const kernels = {
      * @private
      */
     gaussian: function (u) {
-        return Math.exp(-0.5 * u * u) / SQRT_2PI;
+        return bell(u) / SQRT_2PI;
     }
 };
 
@@ -122,6 +122,18 @@ function kernelSum(X, x, kernelFn, bandwidth) {
         sum += kernelFn((x - X[i]) / bandwidth);
     }
     return sum;
+}
+
+/**
+ * The bell curve before it is scaled to an area of one.
+ *
+ * @private
+ * @param {number} u distance from the center in standard deviations
+ * @returns {number} height, which is one at the center
+ */
+function bell(u) {
+    const exponent = -0.5 * u * u;
+    return Math.exp(exponent);
 }
 
 export default kernelDensityEstimation;

@@ -29,7 +29,21 @@ function tTest(x, expectedValue) {
     const rootN = Math.sqrt(x.length);
 
     // returning the t value
-    return (sampleMean - expectedValue) / (sd / rootN);
+    return tStatistic(sampleMean, expectedValue, sd / rootN);
+}
+
+/**
+ * Express the difference between two means in standard errors.
+ *
+ * @private
+ * @param {number} sampleMean
+ * @param {number} expectedValue
+ * @param {number} standardError
+ * @returns {number}
+ */
+function tStatistic(sampleMean, expectedValue, standardError) {
+    const difference = sampleMean - expectedValue;
+    return difference / standardError;
 }
 
 export default tTest;

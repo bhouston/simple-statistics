@@ -36,10 +36,19 @@ function normalDistribution(x, mean, standardDeviation, cumulative = false) {
     if (cumulative) {
         return 0.5 * (1 + errorFunction(standardizedX / Math.SQRT2));
     }
-    return (
-        Math.exp(-0.5 * standardizedX * standardizedX) /
-        (standardDeviation * Math.sqrt(2 * Math.PI))
-    );
+    return bell(standardizedX) / (standardDeviation * Math.sqrt(2 * Math.PI));
+}
+
+/**
+ * The bell curve before it is scaled to an area of one.
+ *
+ * @private
+ * @param {number} u distance from the center in standard deviations
+ * @returns {number} height, which is one at the center
+ */
+function bell(u) {
+    const exponent = -0.5 * u * u;
+    return Math.exp(exponent);
 }
 
 export default normalDistribution;
