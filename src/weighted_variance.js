@@ -18,14 +18,41 @@ import weightedMean from "./weighted_mean.js";
 function weightedVariance(x, weights) {
     const totalWeight = validateWeightedInput(x, weights, "weightedVariance");
     const mean = weightedMean(x, weights);
+
+    return weightedSquares(x, weights, mean) / totalWeight;
+}
+
+/**
+ * Sum the squared deviations from the mean times their weights.
+ *
+ * @private
+ * @param {readonly number[]} x
+ * @param {readonly number[]} weights
+ * @param {number} mean
+ * @returns {number}
+ */
+function weightedSquares(x, weights, mean) {
     let weightedSumSquaredDeviations = 0;
 
     for (let i = 0; i < x.length; i++) {
-        const deviation = x[i] - mean;
-        weightedSumSquaredDeviations += weights[i] * deviation * deviation;
+        weightedSumSquaredDeviations += weightedSquare(x[i], weights[i], mean);
     }
 
-    return weightedSumSquaredDeviations / totalWeight;
+    return weightedSumSquaredDeviations;
+}
+
+/**
+ * Square a deviation from the mean and multiply it by the weight.
+ *
+ * @private
+ * @param {number} value
+ * @param {number} weight
+ * @param {number} mean
+ * @returns {number}
+ */
+function weightedSquare(value, weight, mean) {
+    const deviation = value - mean;
+    return weight * deviation * deviation;
 }
 
 export default weightedVariance;

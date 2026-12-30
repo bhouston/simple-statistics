@@ -27,7 +27,7 @@ function silhouette(points, labels) {
             const a = meanDistanceFromPointToGroup(
                 i,
                 groupings[labels[i]],
-                distances
+                distances[i]
             );
             const b = meanDistanceToNearestGroup(
                 i,
@@ -109,7 +109,7 @@ function meanDistanceToNearestGroup(which, labels, groupings, distances) {
             const d = meanDistanceFromPointToGroup(
                 which,
                 groupings[i],
-                distances
+                distances[which]
             );
             if (d < result) {
                 result = d;
@@ -124,11 +124,10 @@ function meanDistanceToNearestGroup(which, labels, groupings, distances) {
  * which may be the point's own group.
  *
  * @private
- * @param {number} which The index of this point.
- * @param {Array<number>} group The indices of all the points in the group in
+ * @param {int} which The index of this point.
+ * @param {readonly int[]} group The indices of all the points in the group in
  * question.
- * @param {Array<Array<number>>} distances A symmetric square array of inter-point
- * distances.
+ * @param {readonly number[]} distances The distances from this point to all points.
  * @return {number} The mean distance from this point to others in the
  * specified group.
  */
@@ -139,9 +138,21 @@ function meanDistanceFromPointToGroup(which, group, distances) {
         if (group[i] === which) {
             continue;
         }
-        total += distances[which][group[i]];
+        total += distances[group[i]];
         count++;
     }
+    return average(total, count);
+}
+
+/**
+ * Divide a total distance by the number of distances.
+ *
+ * @private
+ * @param {number} total
+ * @param {number} count
+ * @returns {number} mean distance
+ */
+function average(total, count) {
     return total / count;
 }
 

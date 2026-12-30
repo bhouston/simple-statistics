@@ -21,6 +21,24 @@ function bisect(func, start, end, maxIterations, errorTolerance) {
     if (typeof func !== "function")
         throw new TypeError("func must be a function");
 
+    return findRoot(func, sign, start, end, maxIterations, errorTolerance);
+}
+
+/**
+ * Halve the interval until its middle is a root or the interval is small enough.
+ *
+ * @private
+ * @param {(x: number) => number} func
+ * @param {(x: number) => number} signOf
+ * @param {number} start
+ * @param {number} end
+ * @param {int} maxIterations
+ * @param {number} errorTolerance
+ * @returns {number} estimated root value
+ * @pure func
+ * @pure signOf
+ */
+function findRoot(func, signOf, start, end, maxIterations, errorTolerance) {
     for (let i = 0; i < maxIterations; i++) {
         const output = (start + end) / 2;
 
@@ -31,7 +49,7 @@ function bisect(func, start, end, maxIterations, errorTolerance) {
             return output;
         }
 
-        if (sign(func(output)) === sign(func(start))) {
+        if (signOf(func(output)) === signOf(func(start))) {
             start = output;
         } else {
             end = output;

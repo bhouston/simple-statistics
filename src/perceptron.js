@@ -45,20 +45,7 @@ class PerceptronModel {
             return null;
         }
 
-        // Calculate the sum of features times weights,
-        // with the bias added (implicitly times one).
-        let score = 0;
-        for (let i = 0; i < this.weights.length; i++) {
-            score += this.weights[i] * features[i];
-        }
-        score += this.bias;
-
-        // Classify as 1 if the score is over 0, otherwise 0.
-        if (score > 0) {
-            return 1;
-        } else {
-            return 0;
-        }
+        return activate(this.weights, features, this.bias);
     }
 
     /**
@@ -94,6 +81,32 @@ class PerceptronModel {
             this.bias += gradient;
         }
         return this;
+    }
+}
+
+/**
+ * Decide the label from the weighted sum of the features.
+ *
+ * @private
+ * @param {readonly number[]} weights
+ * @param {readonly number[]} features
+ * @param {number} bias
+ * @returns {number} label
+ */
+function activate(weights, features, bias) {
+    // Calculate the sum of features times weights,
+    // with the bias added (implicitly times one).
+    let score = 0;
+    for (let i = 0; i < weights.length; i++) {
+        score += weights[i] * features[i];
+    }
+    score += bias;
+
+    // Classify as 1 if the score is over 0, otherwise 0.
+    if (score > 0) {
+        return 1;
+    } else {
+        return 0;
     }
 }
 

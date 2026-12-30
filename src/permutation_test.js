@@ -76,31 +76,33 @@ function permutationTest(sampleX, sampleY, alternative, k, randomSource) {
     // Calculate p-value depending on alternative
     // For this test, we calculate the percentage of 'extreme' test statistics (subject to our hypothesis)
     // more info on permutation test p-value calculations: https://onlinecourses.science.psu.edu/stat464/node/35
-    let numExtremeTStats = 0;
-    if (alternative === "two_side") {
-        for (let i = 0; i <= k; i++) {
-            if (Math.abs(testStatDsn[i]) >= Math.abs(testStatistic)) {
-                numExtremeTStats += 1;
-            }
-        }
-    } else if (alternative === "greater") {
-        for (let i = 0; i <= k; i++) {
-            if (testStatDsn[i] >= testStatistic) {
-                numExtremeTStats += 1;
-            }
-        }
-    } else {
-        // alternative === 'less'
-        for (let i = 0; i <= k; i++) {
-            /* c8 ignore start */
-            if (testStatDsn[i] <= testStatistic) {
-                numExtremeTStats += 1;
-            }
-            /* c8 ignore end */
+    return countExtreme(testStatDsn, testStatistic, alternative) / k;
+}
+
+/**
+ * Count the permuted statistics that are at least as extreme as the observed one.
+ *
+ * @private
+ * @param {readonly number[]} statistics
+ * @param {number} observed
+ * @param {'two_side'|'greater'|'less'} alternative
+ * @returns {number} number of extreme statistics
+ */
+function countExtreme(statistics, observed, alternative) {
+    let count = 0;
+    for (let i = 0; i < statistics.length; i++) {
+        const statistic = statistics[i];
+        if (
+            alternative === "two_side"
+                ? Math.abs(statistic) >= Math.abs(observed)
+                : alternative === "greater"
+                  ? statistic >= observed
+                  : statistic <= observed
+        ) {
+            count += 1;
         }
     }
-
-    return numExtremeTStats / k;
+    return count;
 }
 
 export default permutationTest;

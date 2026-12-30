@@ -6,7 +6,7 @@
  * This implements the linear interpolation method (type=7 in R/numpy),
  * which is the default in numpy.percentile and R's quantile.
  *
- * @param {Array<number>} x sample of one or more data points
+ * @param {readonly number[]} x sample of one or more data points
  * @param {number} p desired quantile: a number between 0 to 1, inclusive
  * @returns {number} quantile value
  * @throws {Error} if p ix outside of the range from 0 to 1
@@ -15,8 +15,6 @@
  * quantileSorted([3, 6, 7, 8, 8, 9, 10, 13, 15, 16, 20], 0.5); // => 9
  */
 function quantileSorted(x, p) {
-    // Use (n-1) * p for index, matching numpy's linear method (type=7)
-    const idx = (x.length - 1) * p;
     if (x.length === 0) {
         throw new Error("quantile requires at least one data point.");
     } else if (p < 0 || p > 1) {
@@ -27,28 +25,78 @@ function quantileSorted(x, p) {
     } else if (p === 0) {
         // If p is 0, directly return the first element
         return x[0];
-    } else if (idx % 1 !== 0) {
+    }
+
+    // Use (n-1) * p for index, matching numpy's linear method (type=7)
+    const last = x.length - 1;
+    const idx = position(last, p);
+    const lower = lowerIndex(last, p);
+    if (idx % 1 !== 0) {
         // If idx is not integer, interpolate linearly between floor and ceil
-        const lower = Math.floor(idx);
-        const upper = Math.ceil(idx);
-        const fraction = idx - lower;
-        const lowerValue = x[lower];
-        const upperValue = x[upper];
-        const difference = upperValue - lowerValue;
-        if (
-            Number.isFinite(lowerValue) &&
-            Number.isFinite(upperValue) &&
-            !Number.isFinite(difference)
-        ) {
-            // Keep ordinary interpolation when subtraction is safe; finite
-            // extremes can overflow, so use a weighted average for those cases.
-            return lowerValue * (1 - fraction) + upperValue * fraction;
-        }
-        return lowerValue + fraction * difference;
+        return interpolate(x[lower], x[lower + 1], fractionAbove(idx, lower));
     } else {
         // If idx is integer, type=7 returns the value at that index
-        return x[idx];
+        return x[lower];
     }
+}
+
+/**
+ * Find the position of a quantile, which can lie between two indexes.
+ *
+ * @private
+ * @param {number} last the last index
+ * @param {number} p
+ * @returns {number} position
+ */
+function position(last, p) {
+    return last * p;
+}
+
+/**
+ * Find how far a position lies above an index.
+ *
+ * @private
+ * @param {number} idx
+ * @param {number} lower
+ * @returns {number}
+ */
+function fractionAbove(idx, lower) {
+    return idx - lower;
+}
+
+/**
+ * Find the index at or below the position of a quantile.
+ *
+ * @private
+ * @param {int} last the last index
+ * @param {number} p
+ * @returns {int} index
+ */
+function lowerIndex(last, p) {
+    return Math.floor(last * p);
+}
+
+/**
+ * Interpolate between two neighboring values.
+ *
+ * @private
+ * @param {number} lowerValue
+ * @param {number} upperValue
+ * @param {number} fraction
+ * @returns {number}
+ */
+function interpolate(lowerValue, upperValue, fraction) {
+    const difference = upperValue - lowerValue;
+    if (
+        Number.isFinite(lowerValue) &&
+        Number.isFinite(upperValue) &&
+        !Number.isFinite(difference)
+    ) {
+        // Keep ordinary interpolation when subtraction is safe; finite
+        // extremes can overflow, so use a weighted average for those cases.
+        return lowerValue * (1 - fraction) + upperValue * fraction;
+    }
+    return lowerValue + fraction * difference;
 }
 
 export default quantileSorted;

@@ -4,7 +4,7 @@
  *
  * It's found by calculating the average logarithm of the elements and exponentiating.
  *
- * @param {Array<number>} x sample of one or more data points
+ * @param {readonly number[]} x sample of one or more data points
  * @returns {number} geometric mean
  * @throws {Error} if x is empty
  * @throws {Error} if x contains a negative number
@@ -13,7 +13,6 @@ function logAverage(x) {
     if (x.length === 0) {
         throw new Error("logAverage requires at least one data point");
     }
-
     let value = 0;
     for (let i = 0; i < x.length; i++) {
         if (x[i] < 0) {
@@ -21,10 +20,11 @@ function logAverage(x) {
                 "logAverage requires only non-negative numbers as input"
             );
         }
-        value += Math.log(x[i]);
+        const term = Math.log(x[i]);
+        value += term;
     }
-
-    return Math.exp(value / x.length);
+    const average = value / x.length;
+    return Math.exp(average);
 }
 
 export default logAverage;

@@ -10,7 +10,18 @@ function logit(p) {
     if (p <= 0 || p >= 1) {
         throw new Error("p must be strictly between zero and one");
     }
-    return Math.log(p / (1 - p));
+    return Math.log(odds(p));
+}
+
+/**
+ * The odds of a probability.
+ *
+ * @private
+ * @param {number} p
+ * @returns {number} odds
+ */
+function odds(p) {
+    return p / (1 - p);
 }
 
 export default logit;

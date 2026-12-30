@@ -16,9 +16,6 @@
  * // => [[1, 2], [3, 4], [5, 6]]
  */
 function chunk(x, chunkSize) {
-    // a list of result chunks, as arrays in an array
-    const output = [];
-
     // `chunkSize` must be zero or higher - otherwise the loop below,
     // in which we call `start += chunkSize`, will loop infinitely.
     // So, we'll detect and throw in that case to indicate
@@ -30,6 +27,21 @@ function chunk(x, chunkSize) {
     if (Math.floor(chunkSize) !== chunkSize) {
         throw new Error("chunk size must be an integer");
     }
+
+    return slices(x, chunkSize);
+}
+
+/**
+ * Cut an array into slices of a size.
+ *
+ * @private
+ * @param {readonly number[]} x a sample
+ * @param {int} chunkSize size of each slice
+ * @returns {number[][]} the slices in order
+ */
+function slices(x, chunkSize) {
+    // a list of result chunks, as arrays in an array
+    const output = [];
 
     // `start` is the index at which `.slice` will start selecting
     // new array elements

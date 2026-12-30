@@ -12,7 +12,7 @@
  * It runs in `O(n)`, linear time, with respect to the length of the array,
  * in two passes rather than one.
  *
- * @param {Array<number>} x a sample of one or more data points
+ * @param {readonly number[]} x a sample of one or more data points
  * @returns {number} root mean square
  * @throws {Error} if x is empty
  * @example
@@ -46,11 +46,48 @@ function scaledRootMeanSquare(x) {
 
     let sumOfSquares = 0;
     for (let i = 0; i < x.length; i++) {
-        const scaled = x[i] / max;
-        sumOfSquares += scaled * scaled;
+        sumOfSquares += scaledSquare(x[i], max);
     }
 
-    return max * Math.sqrt(sumOfSquares / x.length);
+    return rescale(rootOfMean(sumOfSquares, x.length), max);
+}
+
+/**
+ * Square a value after dividing it by the largest magnitude.
+ *
+ * @private
+ * @param {number} value
+ * @param {number} max
+ * @returns {number} the square
+ */
+function scaledSquare(value, max) {
+    const scaled = value / max;
+    return scaled * scaled;
+}
+
+/**
+ * Take the square root of a mean of squares.
+ *
+ * @private
+ * @param {number} sumOfSquares
+ * @param {number} count
+ * @returns {number} root of the mean
+ */
+function rootOfMean(sumOfSquares, count) {
+    const mean = sumOfSquares / count;
+    return Math.sqrt(mean);
+}
+
+/**
+ * Undo the division by the largest magnitude.
+ *
+ * @private
+ * @param {number} root
+ * @param {number} max
+ * @returns {number}
+ */
+function rescale(root, max) {
+    return max * root;
 }
 
 export default scaledRootMeanSquare;

@@ -31,15 +31,6 @@ function sampleCovariance(x, y) {
     // does not suffer because of the difference in absolute values
     const xmean = mean(x);
     const ymean = mean(y);
-    let sum = 0;
-
-    // for each pair of values, the covariance increases when their
-    // difference from the mean is associated - if both are well above
-    // or if both are well below
-    // the mean, the covariance increases significantly.
-    for (let i = 0; i < x.length; i++) {
-        sum += (x[i] - xmean) * (y[i] - ymean);
-    }
 
     // this is Bessels' Correction: an adjustment made to sample statistics
     // that allows for the reduced degree of freedom entailed in calculating
@@ -47,7 +38,46 @@ function sampleCovariance(x, y) {
     const besselsCorrection = x.length - 1;
 
     // the covariance is weighted by the length of the datasets.
-    return sum / besselsCorrection;
+    return sumOfProducts(x, xmean, y, ymean) / besselsCorrection;
+}
+
+/**
+ * Sum the products of the deviations of two samples.
+ *
+ * @private
+ * @param {readonly number[]} x
+ * @param {number} xmean
+ * @param {readonly number[]} y
+ * @param {number} ymean
+ * @returns {number}
+ */
+function sumOfProducts(x, xmean, y, ymean) {
+    let sum = 0;
+
+    // for each pair of values, the covariance increases when their
+    // difference from the mean is associated - if both are well above
+    // or if both are well below
+    // the mean, the covariance increases significantly.
+    for (let i = 0; i < x.length; i++) {
+        sum += productOfDeviations(x[i], xmean, y[i], ymean);
+    }
+    return sum;
+}
+
+/**
+ * Multiply the deviations of a pair of values from their means.
+ *
+ * @private
+ * @param {number} x
+ * @param {number} xmean
+ * @param {number} y
+ * @param {number} ymean
+ * @returns {number}
+ */
+function productOfDeviations(x, xmean, y, ymean) {
+    const deviationX = x - xmean;
+    const deviationY = y - ymean;
+    return deviationX * deviationY;
 }
 
 export default sampleCovariance;

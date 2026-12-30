@@ -15,12 +15,24 @@ import inverseErrorFunction from "./inverse_error_function.js";
  * @returns {number} probit
  */
 function probit(p) {
+    return Math.sqrt(2) * inverseErrorFunction(2 * inside(p, epsilon) - 1);
+}
+
+/**
+ * Move a probability of zero or one inside the range.
+ *
+ * @private
+ * @param {number} p
+ * @param {number} margin distance from the ends
+ * @returns {number} probability
+ */
+function inside(p, margin) {
     if (p === 0) {
-        p = epsilon;
+        return margin;
     } else if (p >= 1) {
-        p = 1 - epsilon;
+        return 1 - margin;
     }
-    return Math.sqrt(2) * inverseErrorFunction(2 * p - 1);
+    return p;
 }
 
 export default probit;

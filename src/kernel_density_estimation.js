@@ -93,13 +93,27 @@ function kernelDensityEstimation(X, kernel, bandwidthMethod) {
     }
 
     return function (x) {
-        let i = 0;
-        let sum = 0;
-        for (i = 0; i < X.length; i++) {
-            sum += kernelFn((x - X[i]) / bandwidth);
-        }
-        return sum / bandwidth / X.length;
+        return kernelSum(X, x, kernelFn, bandwidth) / bandwidth / X.length;
     };
+}
+
+/**
+ * Add up the kernel around every sample value at a position.
+ *
+ * @private
+ * @param {readonly number[]} X sample values
+ * @param {number} x position
+ * @param {(u: number) => number} kernelFn
+ * @param {number} bandwidth
+ * @returns {number}
+ * @pure kernelFn
+ */
+function kernelSum(X, x, kernelFn, bandwidth) {
+    let sum = 0;
+    for (let i = 0; i < X.length; i++) {
+        sum += kernelFn((x - X[i]) / bandwidth);
+    }
+    return sum;
 }
 
 export default kernelDensityEstimation;

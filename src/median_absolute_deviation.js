@@ -12,15 +12,38 @@ import median from "./median.js";
  */
 function medianAbsoluteDeviation(x) {
     const medianValue = median(x);
-    const medianAbsoluteDeviations = [];
 
-    // Make a list of absolute deviations from the median
+    // Find the median value of the absolute deviations from the median
+    return median(absoluteDeviations(x, medianValue));
+}
+
+/**
+ * Make a list of absolute deviations from a value.
+ *
+ * @private
+ * @param {readonly number[]} x
+ * @param {number} center
+ * @returns {number[]} absolute deviations
+ */
+function absoluteDeviations(x, center) {
+    /** @type {number[]} */
+    const deviations = [];
     for (let i = 0; i < x.length; i++) {
-        medianAbsoluteDeviations.push(Math.abs(x[i] - medianValue));
+        deviations.push(absoluteDeviation(x[i], center));
     }
+    return deviations;
+}
 
-    // Find the median value of that list
-    return median(medianAbsoluteDeviations);
+/**
+ * The distance of a value from the center.
+ *
+ * @private
+ * @param {number} value
+ * @param {number} center
+ * @returns {number}
+ */
+function absoluteDeviation(value, center) {
+    return Math.abs(value - center);
 }
 
 export default medianAbsoluteDeviation;

@@ -17,25 +17,49 @@ import mean from "./mean.js";
  */
 function sumNthPowerDeviations(x, n) {
     const meanValue = mean(x);
-    let sum = 0;
-    let tempValue;
-    let i;
 
     // This is an optimization: when n is 2 (we're computing a number squared),
     // multiplying the number by itself is significantly faster than using
     // the Math.pow method.
     if (n === 2) {
-        for (i = 0; i < x.length; i++) {
-            tempValue = x[i] - meanValue;
-            sum += tempValue * tempValue;
-        }
-    } else {
-        for (i = 0; i < x.length; i++) {
-            sum += Math.pow(x[i] - meanValue, n);
-        }
+        return sumSquaredDeviations(x, meanValue);
+    }
+
+    let sum = 0;
+    for (let i = 0; i < x.length; i++) {
+        sum += Math.pow(x[i] - meanValue, n);
     }
 
     return sum;
+}
+
+/**
+ * Sum the squared differences from the mean.
+ *
+ * @private
+ * @param {readonly number[]} x
+ * @param {number} meanValue
+ * @returns {number} sum of squared deviations
+ */
+function sumSquaredDeviations(x, meanValue) {
+    let sum = 0;
+    for (let i = 0; i < x.length; i++) {
+        sum += squaredDifference(x[i], meanValue);
+    }
+    return sum;
+}
+
+/**
+ * Square the difference between two numbers.
+ *
+ * @private
+ * @param {number} a
+ * @param {number} b
+ * @returns {number} squared difference
+ */
+function squaredDifference(a, b) {
+    const diff = a - b;
+    return diff * diff;
 }
 
 export default sumNthPowerDeviations;

@@ -23,25 +23,37 @@ import validateWeightedInput from "./validate_weighted_input.js";
 function weightedMean(x, weights) {
     const totalWeight = validateWeightedInput(x, weights, "weightedMean");
 
-    let weightedSum = x[0] * weights[0];
+    return weightedSum(x, weights) / totalWeight;
+}
+
+/**
+ * Sum the values times their weights with a correction for rounding.
+ *
+ * @private
+ * @param {readonly number[]} x
+ * @param {readonly number[]} weights
+ * @returns {number} weighted sum
+ */
+function weightedSum(x, weights) {
+    let total = x[0] * weights[0];
     let correction = 0;
     let transition;
     let value;
 
     for (let i = 1; i < x.length; i++) {
         value = x[i] * weights[i];
-        transition = weightedSum + value;
+        transition = total + value;
 
-        if (Math.abs(weightedSum) >= Math.abs(value)) {
-            correction += weightedSum - transition + value;
+        if (Math.abs(total) >= Math.abs(value)) {
+            correction += total - transition + value;
         } else {
-            correction += value - transition + weightedSum;
+            correction += value - transition + total;
         }
 
-        weightedSum = transition;
+        total = transition;
     }
 
-    return (weightedSum + correction) / totalWeight;
+    return total + correction;
 }
 
 export default weightedMean;

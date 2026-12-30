@@ -14,7 +14,7 @@
  *
  * This runs in `O(n)`, linear time, with respect to the length of the array.
  *
- * @param {Array<number>} x sample of one or more data points
+ * @param {readonly number[]} x sample of one or more data points
  * @returns {number} geometric mean
  * @throws {Error} if x is empty
  * @throws {Error} if x contains a negative number
@@ -49,10 +49,34 @@ function geometricMean(x) {
         }
 
         // repeatedly multiply the value by each number
-        value *= x[i];
+        value = multiply(value, x[i]);
     }
 
-    return Math.pow(value, 1 / x.length);
+    return rootOf(value, x.length);
+}
+
+/**
+ * Multiply the running product by the next number.
+ *
+ * @private
+ * @param {number} product
+ * @param {number} factor
+ * @returns {number}
+ */
+function multiply(product, factor) {
+    return product * factor;
+}
+
+/**
+ * Take a root of a product.
+ *
+ * @private
+ * @param {number} product
+ * @param {number} count which root to take
+ * @returns {number}
+ */
+function rootOf(product, count) {
+    return Math.pow(product, 1 / count);
 }
 
 export default geometricMean;
