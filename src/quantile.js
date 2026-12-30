@@ -86,9 +86,9 @@ function multiselect(arr, indices, lo, hi, left, right) {
  * @private
  * @param {number} a
  * @param {number} b
- * @requires Number.isFinite(a) && Number.isFinite(b)
- * @ensures order: (result < 0) === (a < b) && (result > 0) === (a > b)
  * @returns {number} negative, zero or positive
+ * @ensures before: (result < 0) === (a < b)
+ * @ensures after: (result > 0) === (a > b)
  */
 function compare(a, b) {
     return a - b;

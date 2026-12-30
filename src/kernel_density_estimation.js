@@ -25,7 +25,7 @@ const kernels = {
  * @param {number} s sample standard deviation
  * @param {number} iqr interquartile range
  * @returns {number} spread
- * @requires s > 0 && iqr >= 1e-300
+ * @requires s > 0 && iqr > 1e-300
  * @ensures positive: result > 0
  * @ensures capped: result <= s && result <= iqr
  */

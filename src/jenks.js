@@ -44,6 +44,8 @@ function jenks(data, nClasses) {
  * @param {number} a
  * @param {number} b
  * @returns {number} negative, zero or positive
+ * @ensures before: (result < 0) === (a < b)
+ * @ensures after: (result > 0) === (a > b)
  */
 function compareNumbers(a, b) {
     return a - b;

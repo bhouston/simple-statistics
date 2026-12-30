@@ -22,6 +22,7 @@
  * @returns {number | undefined} mode
  * @throws {ReferenceError} if the JavaScript environment doesn't support Map
  * @throws {Error} if x is empty
+ * @ensures member: x.some((v) => Object.is(v, result) || v === result)
  * @example
  * modeFast(['rabbits', 'rabbits', 'squirrels']); // => 'rabbits'
  */
@@ -37,6 +38,11 @@ function modeFast(x) {
     let mode;
     let modeCount = 0;
 
+    /**
+     * @invariant 0 <= i && i <= x.length && 0 <= modeCount
+     * @invariant modeCount === 0 || x.some((v) => Object.is(v, mode) || v === mode)
+     * @decreases x.length - i
+     */
     for (let i = 0; i < x.length; i++) {
         let newCount = index.get(x[i]);
         if (newCount === undefined) {

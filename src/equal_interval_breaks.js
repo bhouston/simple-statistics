@@ -30,6 +30,10 @@ function equalIntervalBreaks(x, nClasses) {
  * @param {number} theMax
  * @param {int} nClasses number of desired classes
  * @returns {readonly number[]} array of class break positions
+ * @requires Number.isFinite(theMin) && Number.isFinite(theMax)
+ * @requires 1 <= nClasses && nClasses <= 1000000
+ * @ensures count: result.length === nClasses + 1
+ * @ensures ends: result[0] === theMin && result[nClasses] === theMax
  */
 function intervalBreaks(theMin, theMax, nClasses) {
     // the first break will always be the minimum value
@@ -42,6 +46,11 @@ function intervalBreaks(theMin, theMax, nClasses) {
 
     // In the case of nClasses = 1, this loop won't run
     // and the returned breaks will be [min, max]
+    /**
+     * @invariant 1 <= i && i <= nClasses && breaks.length === i
+     * @invariant breaks[0] === theMin
+     * @decreases nClasses - i
+     */
     for (let i = 1; i < nClasses; i++) {
         breaks.push(breaks[0] + breakSize * i);
     }

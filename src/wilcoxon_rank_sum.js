@@ -71,6 +71,8 @@ function wilcoxonRankSum(sampleX, sampleY) {
  * @param {{value: number}} a
  * @param {{value: number}} b
  * @returns {number} negative, zero or positive
+ * @ensures before: (result < 0) === (a.value < b.value)
+ * @ensures after: (result > 0) === (a.value > b.value)
  */
 function compareValues(a, b) {
     return a.value - b.value;
