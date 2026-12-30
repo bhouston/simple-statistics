@@ -19,9 +19,19 @@ function equalIntervalBreaks(x, nClasses) {
         return x;
     }
 
-    const theMin = min(x);
-    const theMax = max(x);
+    return intervalBreaks(min(x), max(x), nClasses);
+}
 
+/**
+ * Divide the range from the minimum to the maximum into classes of equal size.
+ *
+ * @private
+ * @param {number} theMin
+ * @param {number} theMax
+ * @param {int} nClasses number of desired classes
+ * @returns {readonly number[]} array of class break positions
+ */
+function intervalBreaks(theMin, theMax, nClasses) {
     // the first break will always be the minimum value
     // in the xset
     const breaks = [theMin];

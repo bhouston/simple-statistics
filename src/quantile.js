@@ -81,17 +81,23 @@ function multiselect(arr, indices, lo, hi, left, right) {
 }
 
 /**
+ * Order two positions from low to high.
+ *
+ * @private
  * @param {number} a
  * @param {number} b
- * @returns {number}
  * @requires Number.isFinite(a) && Number.isFinite(b)
  * @ensures order: (result < 0) === (a < b) && (result > 0) === (a > b)
+ * @returns {number} negative, zero or positive
  */
 function compare(a, b) {
     return a - b;
 }
 
 /**
+ * Find the position of a quantile in sorted data.
+ *
+ * @private
  * @param {int} len
  * @param {number} p
  * @returns {number}

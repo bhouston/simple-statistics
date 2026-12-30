@@ -24,7 +24,7 @@ function wilcoxonRankSum(sampleX, sampleY) {
     const pooledSamples = sampleX
         .map((x) => ({ label: "x", value: x }))
         .concat(sampleY.map((y) => ({ label: "y", value: y })))
-        .sort((a, b) => a.value - b.value);
+        .sort(compareValues);
 
     for (let rank = 0; rank < pooledSamples.length; rank++) {
         pooledSamples[rank].rank = rank;
@@ -62,6 +62,18 @@ function wilcoxonRankSum(sampleX, sampleY) {
     }
 
     return rankSum;
+}
+
+/**
+ * Order two observations by their value, from low to high.
+ *
+ * @private
+ * @param {{value: number}} a
+ * @param {{value: number}} b
+ * @returns {number} negative, zero or positive
+ */
+function compareValues(a, b) {
+    return a.value - b.value;
 }
 
 export default wilcoxonRankSum;

@@ -1,3 +1,5 @@
+import randomIndex from "./random_index.js";
+
 /**
  * [Reservoir sampling](https://en.wikipedia.org/wiki/Reservoir_sampling) takes
  * `k` items uniformly at random from an input of unknown length, in a single
@@ -53,7 +55,7 @@ function reservoirSample(iterable, k, randomSource = Math.random) {
         }
 
         if (i === next) {
-            reservoir[Math.floor(randomSource() * k)] = item;
+            reservoir[randomIndex(randomSource(), k)] = item;
             w *= Math.exp(Math.log(randomSource()) / k);
             next += Math.floor(Math.log(randomSource()) / Math.log(1 - w)) + 1;
         }

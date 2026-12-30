@@ -1,3 +1,5 @@
+import randomIndex from "./random_index.js";
+
 /**
  * Sampling with replacement is a type of sampling that allows the same
  * item to be picked out of a population more than once.
@@ -25,7 +27,7 @@ function sampleWithReplacement(x, n, randomSource) {
     const sample = [];
 
     for (let i = 0; i < n; i++) {
-        const index = Math.floor(randomSource() * length);
+        const index = randomIndex(randomSource(), length);
 
         sample.push(x[index]);
     }

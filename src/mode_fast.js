@@ -18,8 +18,8 @@
  * This is a [measure of central tendency](https://en.wikipedia.org/wiki/Central_tendency):
  * a method of finding a typical or central value of a set of numbers.
  *
- * @param {Array<*>} x a sample of one or more data points
- * @returns {?*} mode
+ * @param {readonly number[]} x a sample of one or more data points
+ * @returns {number | undefined} mode
  * @throws {ReferenceError} if the JavaScript environment doesn't support Map
  * @throws {Error} if x is empty
  * @example
@@ -29,9 +29,11 @@ function modeFast(x) {
     // This index will reflect the incidence of different values, indexing
     // them like
     // { value: count }
+    /** @type {Map<number, number>} */
     const index = new Map();
 
     // A running `mode` and the number of times it has been encountered.
+    /** @type {number | undefined} */
     let mode;
     let modeCount = 0;
 

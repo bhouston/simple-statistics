@@ -1,3 +1,5 @@
+import randomIndex from "./random_index.js";
+
 /**
  * A [Fisher-Yates shuffle](http://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle)
  * in-place - which means that it **will change the order of the original
@@ -36,7 +38,7 @@ function shuffleInPlace(x, randomSource) {
     while (length > 0) {
         // choose a random index within the subset of the array
         // that is not yet shuffled
-        index = Math.floor(randomSource() * length--);
+        index = randomIndex(randomSource(), length--);
 
         // store the value that we'll move temporarily
         temporary = x[length];

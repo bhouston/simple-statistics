@@ -26,9 +26,7 @@ function jenks(data, nClasses) {
 
     // sort data in numerical order, since this is expected
     // by the matrices function
-    data = data.slice().sort(function (a, b) {
-        return a - b;
-    });
+    data = data.slice().sort(compareNumbers);
 
     // get our basic matrices
     const matrices = jenksMatrices(data, nClasses);
@@ -37,6 +35,18 @@ function jenks(data, nClasses) {
 
     // extract nClasses out of the computed matrices
     return jenksBreaks(data, lowerClassLimits, nClasses);
+}
+
+/**
+ * Order two numbers from low to high.
+ *
+ * @private
+ * @param {number} a
+ * @param {number} b
+ * @returns {number} negative, zero or positive
+ */
+function compareNumbers(a, b) {
+    return a - b;
 }
 
 export default jenks;
