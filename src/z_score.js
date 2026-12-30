@@ -18,10 +18,15 @@
  * @param {number} mean
  * @param {number} standardDeviation
  * @return {number} z score
+ * @requires Math.abs(x) <= 1e100 && Math.abs(mean) <= 1e100
+ * @requires 1e-100 <= standardDeviation && standardDeviation <= 1e100
+ * @ensures center: implies(x === mean, result === 0)
+ * @ensures standard: implies(mean === 0 && standardDeviation === 1, result === x)
  * @example
  * zScore(78, 80, 5); // => -0.4
  */
 function zScore(x, mean, standardDeviation) {
+    /** @assert implies(x === mean, x - mean === 0) */
     return (x - mean) / standardDeviation;
 }
 

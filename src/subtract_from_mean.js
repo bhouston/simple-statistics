@@ -9,11 +9,19 @@
  * @param {number} n number of items in the list
  * @param {number} value the value to remove
  * @returns {number} the new mean
+ * @requires Math.abs(mean) <= 1e100 && Math.abs(value) <= 1e100 && 2 <= n && n <= 1000000000
+ * @ensures zeros: implies(mean === 0 && value === 0, result === 0)
+ * @ensures other: implies(n === 2 && value === 0, result === 2 * mean)
  *
  * @example
  * subtractFromMean(20.5, 6, 53); // => 14
  */
 function subtractFromMean(mean, n, value) {
+    /**
+     * @assert implies(mean === 0, mean * n === 0)
+     * @assert implies(mean === 0 && value === 0, mean * n - value === 0)
+     * @assert 1 <= n - 1 && n - 1 <= 1000000000
+     */
     return (mean * n - value) / (n - 1);
 }
 

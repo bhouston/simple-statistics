@@ -5,10 +5,14 @@
  * the given array. With a sorted array, leveraging binary search, we can find
  * this information in logarithmic time.
  *
- * @param {Array<number>} x input
+ * @param {readonly number[]} x input
  * @param {number} value the value for which to find the quantile rank
  * @returns {number} the quantile rank
  * @throws {Error} if x is empty
+ * @requires x.length <= 1000000 && !Number.isNaN(value)
+ * @requires forall(0, x.length, (i) => forall(i, x.length, (j) => x[i] <= x[j]))
+ * @ensures below: implies(x.every((v) => v > value), result === 0)
+ * @ensures above: implies(x.every((v) => v < value), result === 1)
  * @example
  * quantileRankSorted([1, 2, 3, 4], 3); // => 0.75
  * quantileRankSorted([1, 2, 3, 3, 4], 3); // => 0.7
@@ -57,14 +61,31 @@ function quantileRankSorted(x, value) {
     return mean / x.length;
 }
 
+/**
+ * @param {readonly number[]} x
+ * @param {number} value
+ * @returns {int}
+ * @requires x.length <= 1000000 && !Number.isNaN(value)
+ * @requires forall(0, x.length, (i) => forall(i, x.length, (j) => x[i] <= x[j]))
+ * @ensures range: 0 <= result && result <= x.length
+ * @ensures before: forall(0, result, (i) => x[i] < value)
+ * @ensures after: forall(result, x.length, (i) => value <= x[i])
+ */
 function lowerBound(x, value) {
     let mid = 0;
     let lo = 0;
     let hi = x.length;
 
+    /**
+     * @invariant 0 <= lo && lo <= hi && hi <= x.length
+     * @invariant forall(0, lo, (i) => x[i] < value)
+     * @invariant forall(hi, x.length, (i) => value <= x[i])
+     * @decreases hi - lo
+     */
     while (lo < hi) {
         mid = (lo + hi) >>> 1;
 
+        /** @assert lo <= mid && mid < hi */
         if (value <= x[mid]) {
             hi = mid;
         } else {
@@ -75,14 +96,31 @@ function lowerBound(x, value) {
     return lo;
 }
 
+/**
+ * @param {readonly number[]} x
+ * @param {number} value
+ * @returns {int}
+ * @requires x.length <= 1000000 && !Number.isNaN(value)
+ * @requires forall(0, x.length, (i) => forall(i, x.length, (j) => x[i] <= x[j]))
+ * @ensures range: 0 <= result && result <= x.length
+ * @ensures before: forall(0, result, (i) => x[i] <= value)
+ * @ensures after: forall(result, x.length, (i) => value < x[i])
+ */
 function upperBound(x, value) {
     let mid = 0;
     let lo = 0;
     let hi = x.length;
 
+    /**
+     * @invariant 0 <= lo && lo <= hi && hi <= x.length
+     * @invariant forall(0, lo, (i) => x[i] <= value)
+     * @invariant forall(hi, x.length, (i) => value < x[i])
+     * @decreases hi - lo
+     */
     while (lo < hi) {
         mid = (lo + hi) >>> 1;
 
+        /** @assert lo <= mid && mid < hi */
         if (value >= x[mid]) {
             lo = mid + 1;
         } else {

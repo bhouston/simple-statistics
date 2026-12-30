@@ -7,11 +7,13 @@ import uniqueCountSorted from "./unique_count_sorted.js";
  * squares for the data array
  *
  * @private
- * @param {number} j
- * @param {number} i
- * @param {Array<number>} sums
- * @param {Array<number>} sumsOfSquares
+ * @param {int} j
+ * @param {int} i
+ * @param {readonly number[]} sums
+ * @param {readonly number[]} sumsOfSquares
  * @return {number}
+ * @requires 0 <= j && j <= i && i < sums.length && sums.length === sumsOfSquares.length && sums.length <= 1000000
+ * @ensures nonnegative: !(result < 0)
  * @example
  * ssq(0, 1, [-1, 0, 2], [1, 1, 5]);
  */

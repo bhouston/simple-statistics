@@ -11,8 +11,11 @@
  *
  * This runs in `O(n)`, linear time, with respect to the length of the array.
  *
- * @param {Array<number>} x input
+ * @param {readonly number[]} x input
  * @return {number} sum of all input numbers
+ * @ensures empty: implies(x.length === 0, result === 0)
+ * @ensures single: implies(x.length === 1, result === x[0] || Number.isNaN(x[0]))
+ * @ensures nan: implies(x.some((v) => Number.isNaN(v)), Number.isNaN(result))
  * @example
  * sum([1, 2, 3]); // => 6
  */
@@ -34,6 +37,12 @@ function sum(x) {
         return Number.NaN;
     }
 
+    /**
+     * @invariant 1 <= i && i <= x.length
+     * @invariant implies(i === 1, Object.is(total, x[0]) && correction === 0)
+     * @invariant implies(exists(0, i, (j) => Number.isNaN(x[j])), Number.isNaN(total))
+     * @decreases x.length - i
+     */
     for (let i = 1; i < x.length; i++) {
         if (typeof x[i] !== "number") {
             return Number.NaN;

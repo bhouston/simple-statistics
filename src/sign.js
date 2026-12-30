@@ -6,6 +6,9 @@
  * @returns {number} sign value either 1, 0 or -1
  * @throws {TypeError} if the input argument x is not a number
  * @private
+ * @ensures positive: implies(x > 0, result === 1)
+ * @ensures negative: implies(x < 0, result === -1)
+ * @ensures zero: implies(x === 0, result === 0)
  *
  * @example
  * sign(2); // => 1

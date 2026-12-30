@@ -11,9 +11,11 @@
  *
  * This runs in `O(n)` because the input is sorted.
  *
- * @param {Array<number>} sorted a sample of one or more data points
+ * @param {readonly number[]} sorted a sample of one or more data points
  * @returns {number} mode
  * @throws {Error} if sorted is empty
+ * @requires sorted.every((v) => !Number.isNaN(v))
+ * @ensures member: sorted.some((v) => v === result)
  * @example
  * modeSorted([0, 0, 1]); // => 0
  */
@@ -39,6 +41,13 @@ function modeSorted(sorted) {
     // has been seen
     let seenThis = 1;
 
+    /**
+     * @invariant 1 <= i && i <= sorted.length
+     * @invariant 1 <= seenThis && seenThis <= i && 0 <= maxSeen && maxSeen <= i
+     * @invariant last === sorted[i - 1]
+     * @invariant implies(maxSeen > 0, exists(0, i, (j) => sorted[j] === value))
+     * @decreases sorted.length - i
+     */
     for (let i = 1; i < sorted.length; i++) {
         // we're seeing a new number pass by
         if (sorted[i] !== last) {

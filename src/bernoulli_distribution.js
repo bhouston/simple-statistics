@@ -10,8 +10,12 @@
  * where `n` = 1.
  *
  * @param {number} p input value, between 0 and 1 inclusive
- * @returns {number[]} values of bernoulli distribution at this point
+ * @returns {readonly number[]} values of bernoulli distribution at this point
  * @throws {Error} if p is outside 0 and 1
+ * @requires !Number.isNaN(p)
+ * @ensures twoOutcomes: result.length === 2 && result[1] === p
+ * @ensures probability: 0 <= result[0] && result[0] <= 1
+ * @ensures certain: implies(p === 0, result[0] === 1) && implies(p === 1, result[0] === 0)
  * @example
  * bernoulliDistribution(0.3); // => [0.7, 0.3]
  */

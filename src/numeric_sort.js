@@ -32,6 +32,8 @@ function numericSort(x) {
  * @param {number} a
  * @param {number} b
  * @returns {number} negative, zero or positive
+ * @requires Number.isFinite(a) && Number.isFinite(b)
+ * @ensures order: (result < 0) === (a < b) && (result > 0) === (a > b)
  */
 function compareNumbers(a, b) {
     return a - b;

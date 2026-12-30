@@ -80,10 +80,25 @@ function multiselect(arr, indices, lo, hi, left, right) {
     multiselect(arr, indices, mid + 1, hi, indices[mid] + 1, right);
 }
 
+/**
+ * @param {number} a
+ * @param {number} b
+ * @returns {number}
+ * @requires Number.isFinite(a) && Number.isFinite(b)
+ * @ensures order: (result < 0) === (a < b) && (result > 0) === (a > b)
+ */
 function compare(a, b) {
     return a - b;
 }
 
+/**
+ * @param {int} len
+ * @param {number} p
+ * @returns {number}
+ * @requires 1 <= len && len <= 1000000 && 0 <= p && p <= 1
+ * @ensures first: implies(p === 0 || len === 1, result === 0)
+ * @ensures last: implies(p === 1, result === len - 1)
+ */
 function quantileIndex(len, p) {
     // Use (n-1) * p to match numpy's linear method (type=7)
     const idx = (len - 1) * p;

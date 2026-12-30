@@ -29,6 +29,11 @@
  * @param {number} actual The actual value.
  * @param {number} expected The expected value.
  * @return {number} The relative error.
+ * @requires Number.isFinite(actual) && Number.isFinite(expected)
+ * @ensures nonnegative: result >= 0
+ * @ensures exact: implies(actual === expected, result === 0)
+ * @ensures unit: implies(expected === 1, result === Math.abs(actual - 1))
+ * @ensures unexpected: implies(actual !== 0 && expected === 0, result === Infinity)
  */
 function relativeError(actual, expected) {
     // These lines are actually covered by tests, but it seems
@@ -38,6 +43,7 @@ function relativeError(actual, expected) {
         return 0;
     }
     /* c8 ignore end */
+    /** @assert implies(actual === expected, actual - expected === 0) */
     return Math.abs((actual - expected) / expected);
 }
 
