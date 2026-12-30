@@ -9,7 +9,7 @@
  * @returns {readonly number[]} minimum & maximum value
  * @throws {Error} if the length of x is less than one
  * @ensures pair: result.length === 2
- * @ensures nan: implies(x.some((v) => Number.isNaN(v)), Number.isNaN(result[0]) && Number.isNaN(result[1]))
+ * @ensures nan: x.some((v) => Number.isNaN(v)) === Number.isNaN(result[0]) && Number.isNaN(result[0]) === Number.isNaN(result[1])
  * @ensures lower: x.every((v) => !(result[0] > v))
  * @ensures upper: x.every((v) => !(result[1] < v))
  * @ensures members: implies(!Number.isNaN(result[0]), x.some((v) => v === result[0]) && x.some((v) => v === result[1]))

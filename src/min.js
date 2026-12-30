@@ -7,7 +7,7 @@
  * @param {readonly number[]} x sample of one or more data points
  * @throws {Error} if the length of x is less than one
  * @returns {number} minimum value
- * @ensures nan: implies(x.some((v) => Number.isNaN(v)), Number.isNaN(result))
+ * @ensures nan: x.some((v) => Number.isNaN(v)) === Number.isNaN(result)
  * @ensures bound: x.every((v) => !(result > v))
  * @ensures member: implies(!Number.isNaN(result), x.some((v) => v === result))
  * @example
